@@ -4,16 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>For Gayathri</title>
-<meta name="theme-color" content="#1a1215">
+<meta name="theme-color" content="#1a0f24">
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="locked">
 
+<!-- shared doodle shapes -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C13 8 16 11 24 12 16 13 13 16 12 24 11 16 8 13 0 12 8 11 11 8 12 0Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></symbol>
+    <symbol id="i-flower" viewBox="0 0 24 24">
+      <g fill="currentColor">
+        <ellipse cx="12" cy="6" rx="3.6" ry="5.4"/>
+        <ellipse cx="12" cy="6" rx="3.6" ry="5.4" transform="rotate(72 12 12)"/>
+        <ellipse cx="12" cy="6" rx="3.6" ry="5.4" transform="rotate(144 12 12)"/>
+        <ellipse cx="12" cy="6" rx="3.6" ry="5.4" transform="rotate(216 12 12)"/>
+        <ellipse cx="12" cy="6" rx="3.6" ry="5.4" transform="rotate(288 12 12)"/>
+      </g>
+      <circle cx="12" cy="12" r="3" fill="#fff6d6"/>
+    </symbol>
+    <symbol id="i-squig" viewBox="0 0 52 16"><path d="M2 8Q8 0 14 8T26 8 38 8 50 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-palm" viewBox="-110 -70 220 330">
+      <path d="M0 0C6 70 -8 150 0 250" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+      <g fill="currentColor">
+        <path d="M0 0C30-36 80-38 108 8 74-14 34-14 0 0Z"/>
+        <path d="M0 0C-30-36-80-38-108 8-74-14-34-14 0 0Z"/>
+        <path d="M0 0C24-52 62-66 92-48 58-46 28-26 0 0Z"/>
+        <path d="M0 0C-24-52-62-66-92-48-58-46-28-26 0 0Z"/>
+        <path d="M0 0C6-50 22-72 46-80 30-58 14-30 0 0Z"/>
+        <path d="M0 0C-6-50-22-72-46-80-30-58-14-30 0 0Z"/>
+        <path d="M0 0C40-8 86 14 100 52 66 24 30 12 0 0Z"/>
+        <path d="M0 0C-40-8-86 14-100 52-66 24-30 12 0 0Z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
 <div class="grain" aria-hidden="true"></div>
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
 
 <!-- ───────── the envelope ───────── -->
 <section id="gate" class="gate" aria-label="Open your surprise">
+  <div class="gate-glow g1"></div><div class="gate-glow g2"></div>
+  <div id="gate-sparks" class="gate-sparks" aria-hidden="true"></div>
   <div class="gate-inner">
     <p class="gate-top">a small surprise</p>
 
@@ -44,6 +79,22 @@
 
   <!-- ───────── hero ───────── -->
   <section class="hero" id="hero">
+    <div class="blobs" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i></div>
+    <div class="dd-layer" data-doodles="hero"></div>
+    <div class="balloons" id="hero-balloons" aria-hidden="true"></div>
+
+    <div class="badge" aria-hidden="true">
+      <svg viewBox="0 0 160 160">
+        <defs><path id="circ" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0"/></defs>
+        <circle cx="80" cy="80" r="76" fill="#ffb627" stroke="#24131f" stroke-width="3"/>
+        <g class="badge-spin">
+          <text font-family="Kalam, cursive" font-weight="700" font-size="15.5" letter-spacing="2.4" fill="#24131f"><textPath href="#circ" startOffset="0">HAPPY BIRTHDAY • HAPPY BIRTHDAY • </textPath></text>
+        </g>
+        <circle cx="80" cy="80" r="40" fill="#fffdf8" stroke="#24131f" stroke-width="3"/>
+        <text x="80" y="95" text-anchor="middle" font-family="DM Serif Display, serif" font-size="44" fill="#ff3d81">26</text>
+      </svg>
+    </div>
+
     <p class="kicker">22 · 12 · 2026</p>
     <h1>
       <span class="h-small">happy birthday,</span>
@@ -51,191 +102,210 @@
     </h1>
     <p class="hand hero-note">I kept a few of our days in here.<br>Scroll slowly.</p>
 
-    <div class="hero-photos" aria-hidden="false">
-      <figure class="polaroid hp hp-1" style="--r:-6deg">
+    <div class="hero-photos">
+      <figure class="frame polaroid hp hp-1" style="--r:-6deg;--back:#14b8c4">
         <img src="img/06-purple.webp" alt="Gayathri smiling in a lilac outfit" style="--op:50% 30%" width="960" height="1280">
         <figcaption>in lilac</figcaption>
       </figure>
-      <figure class="polaroid hp hp-2" style="--r:5deg">
+      <figure class="frame polaroid hp hp-2" style="--r:5deg;--back:#ff3d81">
         <img src="img/04-hilltop.webp" alt="Gayathri on a hilltop with her arms open" style="--op:50% 62%" width="720" height="1280">
         <figcaption>arms out, no fear</figcaption>
       </figure>
-      <figure class="polaroid hp hp-3" style="--r:-2deg">
+      <figure class="frame polaroid hp hp-3" style="--r:-2deg;--back:#ffb627">
         <img src="img/02-sunglasses.webp" alt="Gayathri in sunglasses giving a thumbs up" style="--op:50% 24%" width="900" height="1600">
         <figcaption>thumbs up</figcaption>
       </figure>
     </div>
 
     <svg class="scroll-cue" viewBox="0 0 30 60" width="30" height="60" aria-hidden="true">
-      <path d="M15 4 C 12 20, 18 32, 15 52 M6 42 L15 54 L24 42" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M15 4 C 12 20, 18 32, 15 52 M6 42 L15 54 L24 42" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </section>
 
-  <!-- ───────── 01 ───────── -->
-  <section class="chapter" id="c1">
-    <header class="chap-head reveal">
-      <span class="num">01</span>
-      <h2>the chaos</h2>
-      <svg class="squig" viewBox="0 0 200 14" aria-hidden="true"><path pathLength="1" d="M2 8 C 20 0, 30 14, 50 7 S 80 1, 100 8 S 140 14, 160 6 S 190 3, 198 8"/></svg>
-      <p class="sub">the faces you make when you think nobody is looking</p>
-    </header>
+  <div class="marquee m1" aria-hidden="true"><div class="track" data-text="HAPPY BIRTHDAY GAYATHRI  •  22.12  •  26  •  "></div></div>
 
-    <div class="board">
-      <figure class="polaroid landscape reveal" style="--r:-3deg;--y:0px;--op:70% 40%">
-        <img src="img/11-grin.webp" alt="Gayathri grinning at the camera" loading="lazy" width="1200" height="900">
-        <figcaption>this face. every time.</figcaption>
-      </figure>
-      <figure class="polaroid tall reveal" style="--r:3deg;--y:28px;--op:50% 14%">
-        <img src="img/12-facemask.webp" alt="Gayathri with a dark scrub mask on her face" loading="lazy" width="900" height="1600">
-        <figcaption>mask day, no shame</figcaption>
-      </figure>
-      <figure class="polaroid tall reveal" style="--r:-2deg;--y:-6px;--op:50% 12%">
-        <img src="img/14-pout.webp" alt="Gayathri pouting in a floral dress" loading="lazy" width="900" height="1600">
-        <figcaption>the pout</figcaption>
-      </figure>
-      <figure class="polaroid tall reveal" style="--r:4deg;--y:20px;--op:50% 22%">
-        <img src="img/01-shy-smile.webp" alt="Gayathri smiling shyly with a blue hair clip" loading="lazy" width="900" height="1600">
-        <figcaption>shy mode</figcaption>
-      </figure>
+  <!-- ───────── 01 ───────── -->
+  <section class="chapter c1" id="c1">
+    <div class="dd-layer" data-doodles="c1"></div>
+    <div class="wrap">
+      <header class="chap-head reveal">
+        <span class="num">01</span>
+        <h2><span>the chaos</span></h2>
+        <p class="sub">the faces you make when you think nobody is looking</p>
+      </header>
+
+      <div class="board">
+        <figure class="frame polaroid landscape reveal" style="--r:-3deg;--y:0px;--op:70% 40%">
+          <img src="img/11-grin.webp" alt="Gayathri grinning at the camera" loading="lazy" width="1200" height="900">
+          <figcaption>this face. every time.</figcaption>
+        </figure>
+        <figure class="frame arch reveal" style="--r:3deg;--y:28px;--op:50% 14%">
+          <img src="img/12-facemask.webp" alt="Gayathri with a dark scrub mask on her face" loading="lazy" width="900" height="1600">
+          <figcaption>mask day, no shame</figcaption>
+        </figure>
+        <figure class="frame polaroid portrait reveal" style="--r:-2deg;--y:-6px;--op:50% 12%">
+          <img src="img/14-pout.webp" alt="Gayathri pouting in a floral dress" loading="lazy" width="900" height="1600">
+          <figcaption>the pout</figcaption>
+        </figure>
+        <figure class="frame circle reveal" style="--r:4deg;--y:20px;--op:50% 24%">
+          <img src="img/01-shy-smile.webp" alt="Gayathri smiling shyly with a blue hair clip" loading="lazy" width="900" height="1600">
+          <figcaption>shy mode</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
   <!-- ───────── 02 ───────── -->
-  <section class="chapter" id="c2">
-    <header class="chap-head reveal">
-      <span class="num">02</span>
-      <h2>little dates</h2>
-      <svg class="squig" viewBox="0 0 200 14" aria-hidden="true"><path pathLength="1" d="M2 8 C 20 0, 30 14, 50 7 S 80 1, 100 8 S 140 14, 160 6 S 190 3, 198 8"/></svg>
-      <p class="sub">chai, biryani, a table for two</p>
-    </header>
+  <section class="chapter c2" id="c2">
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V48C150 0 300 96 470 52S800 6 980 50 1290 92 1440 36V90Z"/></svg>
+    <div class="dd-layer" data-doodles="c2"></div>
+    <div class="wrap">
+      <header class="chap-head reveal">
+        <span class="num">02</span>
+        <h2><span>little dates</span></h2>
+        <p class="sub">chai, biryani, a table for two</p>
+      </header>
 
-    <div class="board">
-      <figure class="polaroid landscape reveal" style="--r:2.5deg;--y:0px;--op:50% 50%">
-        <img src="img/03-chai.webp" alt="Gayathri and Abhiraj holding two glasses of chai" loading="lazy" width="1200" height="901">
-        <figcaption>two glasses of chai, one big sky</figcaption>
-      </figure>
-      <figure class="polaroid portrait reveal" style="--r:-3deg;--y:30px">
-        <img src="img/09-biryani.webp" alt="Gayathri mid-meal at a restaurant, looking at the camera" loading="lazy" width="960" height="1280">
-        <figcaption>mid-biryani, caught</figcaption>
-      </figure>
-      <figure class="polaroid landscape reveal" style="--r:-2deg;--y:0px;--op:50% 40%">
-        <img src="img/17-dinner.webp" alt="Gayathri and Abhiraj smiling across a restaurant table" loading="lazy" width="1200" height="901">
-        <figcaption>table for two</figcaption>
-      </figure>
-      <figure class="polaroid portrait reveal" style="--r:3.5deg;--y:24px;--op:50% 40%">
-        <img src="img/18-bouquet.webp" alt="Abhiraj holding a small bouquet in brown paper with Gayathri behind him" loading="lazy" width="961" height="1280">
-        <figcaption>flowers in brown paper</figcaption>
-      </figure>
+      <div class="board">
+        <figure class="frame polaroid landscape reveal" style="--r:2.5deg;--y:0px;--op:50% 50%">
+          <img src="img/03-chai.webp" alt="Gayathri and Abhiraj holding two glasses of chai" loading="lazy" width="1200" height="901">
+          <figcaption>two glasses of chai, one big sky</figcaption>
+        </figure>
+        <figure class="frame arch reveal" style="--r:-3deg;--y:30px;--op:50% 36%">
+          <img src="img/09-biryani.webp" alt="Gayathri mid-meal at a restaurant, looking at the camera" loading="lazy" width="960" height="1280">
+          <figcaption>mid-biryani, caught</figcaption>
+        </figure>
+        <figure class="frame polaroid landscape reveal" style="--r:-2deg;--y:0px;--op:50% 40%">
+          <img src="img/17-dinner.webp" alt="Gayathri and Abhiraj smiling across a restaurant table" loading="lazy" width="1200" height="901">
+          <figcaption>table for two</figcaption>
+        </figure>
+        <figure class="frame polaroid portrait reveal" style="--r:3.5deg;--y:24px;--op:50% 40%">
+          <img src="img/18-bouquet.webp" alt="Abhiraj holding a small bouquet in brown paper with Gayathri behind him" loading="lazy" width="961" height="1280">
+          <figcaption>flowers in brown paper</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
   <!-- ───────── 03 ───────── -->
-  <section class="chapter" id="c3">
-    <header class="chap-head reveal">
-      <span class="num">03</span>
-      <h2>places we went</h2>
-      <svg class="squig" viewBox="0 0 200 14" aria-hidden="true"><path pathLength="1" d="M2 8 C 20 0, 30 14, 50 7 S 80 1, 100 8 S 140 14, 160 6 S 190 3, 198 8"/></svg>
-      <p class="sub">hills, trees, and anywhere with shade</p>
-    </header>
+  <section class="chapter c3" id="c3">
+    <svg class="wave flip" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V48C150 0 300 96 470 52S800 6 980 50 1290 92 1440 36V90Z"/></svg>
+    <div class="dd-layer" data-doodles="c3"></div>
+    <div class="wrap">
+      <header class="chap-head reveal">
+        <span class="num">03</span>
+        <h2><span>places we went</span></h2>
+        <p class="sub">hills, trees, and anywhere with shade</p>
+      </header>
 
-    <div class="board">
-      <figure class="polaroid tall reveal" style="--r:-3deg;--y:0px;--op:50% 62%">
-        <img src="img/04-hilltop.webp" alt="Gayathri standing on a rock on a hilltop with her arms spread" loading="lazy" width="720" height="1280">
-        <figcaption>the whole sky, hers</figcaption>
-      </figure>
-      <figure class="polaroid landscape reveal" style="--r:2deg;--y:36px;--op:50% 40%">
-        <img src="img/13-tree-1.webp" alt="Gayathri and Abhiraj leaning together under a tree" loading="lazy" width="1280" height="961">
-        <figcaption>under the tree</figcaption>
-      </figure>
-      <figure class="polaroid landscape reveal" style="--r:-2.5deg;--y:0px;--op:50% 40%">
-        <img src="img/16-tree-2.webp" alt="Gayathri and Abhiraj with their heads together under green leaves" loading="lazy" width="1200" height="901">
-        <figcaption>heads together</figcaption>
-      </figure>
-      <figure class="polaroid portrait reveal" style="--r:3deg;--y:22px;--op:50% 40%">
-        <img src="img/15-hug-red.webp" alt="Gayathri hugging Abhiraj from the side, both smiling" loading="lazy" width="961" height="1280">
-        <figcaption>caught mid-hug</figcaption>
-      </figure>
+      <div class="board">
+        <figure class="frame polaroid tall reveal" style="--r:-3deg;--y:0px;--op:50% 62%">
+          <img src="img/04-hilltop.webp" alt="Gayathri standing on a rock on a hilltop with her arms spread" loading="lazy" width="720" height="1280">
+          <figcaption>the whole sky, hers</figcaption>
+        </figure>
+        <figure class="frame polaroid landscape reveal" style="--r:2deg;--y:36px;--op:50% 40%">
+          <img src="img/13-tree-1.webp" alt="Gayathri and Abhiraj leaning together under a tree" loading="lazy" width="1280" height="961">
+          <figcaption>under the tree</figcaption>
+        </figure>
+        <figure class="frame polaroid landscape reveal" style="--r:-2.5deg;--y:0px;--op:50% 40%">
+          <img src="img/16-tree-2.webp" alt="Gayathri and Abhiraj with their heads together under green leaves" loading="lazy" width="1200" height="901">
+          <figcaption>heads together</figcaption>
+        </figure>
+        <figure class="frame arch reveal" style="--r:3deg;--y:22px;--op:50% 40%">
+          <img src="img/15-hug-red.webp" alt="Gayathri hugging Abhiraj from the side, both smiling" loading="lazy" width="961" height="1280">
+          <figcaption>caught mid-hug</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
   <!-- ───────── 04 ───────── -->
-  <section class="chapter" id="c4">
-    <header class="chap-head reveal">
-      <span class="num">04</span>
-      <h2>just you</h2>
-      <svg class="squig" viewBox="0 0 200 14" aria-hidden="true"><path pathLength="1" d="M2 8 C 20 0, 30 14, 50 7 S 80 1, 100 8 S 140 14, 160 6 S 190 3, 198 8"/></svg>
-      <p class="sub">the quiet ones</p>
-    </header>
+  <section class="chapter c4" id="c4">
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V48C150 0 300 96 470 52S800 6 980 50 1290 92 1440 36V90Z"/></svg>
+    <div class="dd-layer" data-doodles="c4"></div>
+    <div class="wrap">
+      <header class="chap-head reveal">
+        <span class="num">04</span>
+        <h2><span>just you</span></h2>
+        <p class="sub">the quiet ones</p>
+      </header>
 
-    <div class="board">
-      <figure class="polaroid portrait reveal" style="--r:-2deg;--y:0px;--op:50% 30%">
-        <img src="img/10-cafe-dream.webp" alt="Gayathri resting her cheek on her hand, smiling softly" loading="lazy" width="960" height="1280">
-        <figcaption>daydreaming</figcaption>
-      </figure>
-      <figure class="polaroid tall reveal" style="--r:3deg;--y:26px;--op:50% 34%">
-        <img src="img/07-cheek-hand.webp" alt="Gayathri resting her cheek on her fist" loading="lazy" width="900" height="1600">
-        <figcaption>long day, soft smile</figcaption>
-      </figure>
-      <figure class="polaroid landscape reveal" style="--r:-3deg;--y:0px;--op:62% 50%">
-        <img src="img/08-door.webp" alt="Gayathri leaning against a wooden door" loading="lazy" width="1200" height="675">
-        <figcaption>just standing there</figcaption>
-      </figure>
+      <div class="board">
+        <figure class="frame arch reveal" style="--r:-2deg;--y:0px;--op:50% 30%">
+          <img src="img/10-cafe-dream.webp" alt="Gayathri resting her cheek on her hand, smiling softly" loading="lazy" width="960" height="1280">
+          <figcaption>daydreaming</figcaption>
+        </figure>
+        <figure class="frame polaroid portrait reveal" style="--r:3deg;--y:26px;--op:50% 34%">
+          <img src="img/07-cheek-hand.webp" alt="Gayathri resting her cheek on her fist" loading="lazy" width="900" height="1600">
+          <figcaption>long day, soft smile</figcaption>
+        </figure>
+        <figure class="frame polaroid landscape reveal" style="--r:-3deg;--y:0px;--op:62% 50%">
+          <img src="img/08-door.webp" alt="Gayathri leaning against a wooden door" loading="lazy" width="1200" height="675">
+          <figcaption>just standing there</figcaption>
+        </figure>
 
-      <figure class="polaroid tall scratch reveal" id="scratch" style="--r:2.5deg;--y:18px;--op:50% 24%">
-        <div class="scratch-box">
-          <img src="img/05-car.webp" alt="Gayathri in the back seat of a car, smiling softly" loading="lazy" width="720" height="1280">
-          <canvas id="scratch-canvas" aria-label="Scratch to reveal the photo"></canvas>
-        </div>
-        <figcaption id="scratch-cap">scratch me</figcaption>
-      </figure>
+        <figure class="frame polaroid portrait scratch reveal" id="scratch" style="--r:2.5deg;--y:18px;--op:50% 24%">
+          <div class="scratch-box">
+            <img src="img/05-car.webp" alt="Gayathri in the back seat of a car, smiling softly" loading="lazy" width="720" height="1280">
+            <canvas id="scratch-canvas" aria-label="Scratch to reveal the photo"></canvas>
+          </div>
+          <figcaption id="scratch-cap">scratch me</figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
   <!-- ───────── five small things ───────── -->
-  <section class="chapter cards-sec" id="cards">
-    <header class="chap-head reveal">
-      <span class="num">05</span>
-      <h2>five small things</h2>
-      <svg class="squig" viewBox="0 0 200 14" aria-hidden="true"><path pathLength="1" d="M2 8 C 20 0, 30 14, 50 7 S 80 1, 100 8 S 140 14, 160 6 S 190 3, 198 8"/></svg>
-      <p class="sub">tap to flip</p>
-    </header>
+  <section class="chapter c5 cards-sec" id="cards">
+    <svg class="wave flip" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V48C150 0 300 96 470 52S800 6 980 50 1290 92 1440 36V90Z"/></svg>
+    <div class="dd-layer" data-doodles="c5"></div>
+    <div class="wrap">
+      <header class="chap-head reveal">
+        <span class="num">05</span>
+        <h2><span>five small things</span></h2>
+        <p class="sub">tap to flip</p>
+      </header>
 
-    <div class="cards">
-      <button class="card reveal" type="button" style="--r:-3deg;--tape:#e4a93a">
-        <span class="card-in">
-          <span class="face front"><small>Gayathri,</small><b>you are my</b></span>
-          <span class="face back"><b>favourite person</b></span>
-        </span>
-      </button>
-      <button class="card reveal" type="button" style="--r:2deg;--tape:#2f9aa6">
-        <span class="card-in">
-          <span class="face front"><small>and my</small><b>…</b></span>
-          <span class="face back"><b>happiest thought</b></span>
-        </span>
-      </button>
-      <button class="card reveal" type="button" style="--r:-1.5deg;--tape:#d6457a">
-        <span class="card-in">
-          <span class="face front"><small>and my</small><b>…</b></span>
-          <span class="face back"><b>sweetest feeling</b></span>
-        </span>
-      </button>
-      <button class="card reveal" type="button" style="--r:3deg;--tape:#e4a93a">
-        <span class="card-in">
-          <span class="face front"><small>your</small><b>smile</b></span>
-          <span class="face back"><b>makes everything better</b></span>
-        </span>
-      </button>
-      <button class="card reveal" type="button" style="--r:-2.5deg;--tape:#2f9aa6">
-        <span class="card-in">
-          <span class="face front"><small>your</small><b>presence</b></span>
-          <span class="face back"><b>makes my world more beautiful</b></span>
-        </span>
-      </button>
+      <div class="cards">
+        <button class="card reveal" type="button" style="--r:-3deg;--cf:#ff3d81;--cb:#fff6d6">
+          <span class="card-in">
+            <span class="face front"><small>Gayathri,</small><b>you are my</b><svg class="cico"><use href="#i-heart" width="100%" height="100%"/></svg></span>
+            <span class="face back"><b>favourite person</b></span>
+          </span>
+        </button>
+        <button class="card reveal" type="button" style="--r:2deg;--cf:#ffb627;--cb:#ffe3ec">
+          <span class="card-in">
+            <span class="face front"><small>and my</small><b>…</b><svg class="cico"><use href="#i-star" width="100%" height="100%"/></svg></span>
+            <span class="face back"><b>happiest thought</b></span>
+          </span>
+        </button>
+        <button class="card reveal" type="button" style="--r:-1.5deg;--cf:#14b8c4;--cb:#fff6d6">
+          <span class="card-in">
+            <span class="face front"><small>and my</small><b>…</b><svg class="cico"><use href="#i-flower" width="100%" height="100%"/></svg></span>
+            <span class="face back"><b>sweetest feeling</b></span>
+          </span>
+        </button>
+        <button class="card reveal" type="button" style="--r:3deg;--cf:#7a4dff;--cb:#ffe3ec">
+          <span class="card-in">
+            <span class="face front"><small>your</small><b>smile</b><svg class="cico"><use href="#i-star" width="100%" height="100%"/></svg></span>
+            <span class="face back"><b>makes everything better</b></span>
+          </span>
+        </button>
+        <button class="card reveal" type="button" style="--r:-2.5deg;--cf:#ff6b4a;--cb:#fff6d6">
+          <span class="card-in">
+            <span class="face front"><small>your</small><b>presence</b><svg class="cico"><use href="#i-heart" width="100%" height="100%"/></svg></span>
+            <span class="face back"><b>makes my world more beautiful</b></span>
+          </span>
+        </button>
+      </div>
     </div>
   </section>
 
+  <div class="marquee m2" aria-hidden="true"><div class="track" data-text="LOOK AT YOU  ♥  GAYATHRI  ♥  LOOK AT YOU  ♥  "></div></div>
+
   <!-- ───────── the mirror photo ───────── -->
   <section class="night" id="mirror">
+    <div class="bokeh" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <p class="hand night-lead reveal">one more.</p>
 
     <figure class="mirror-photo reveal">
@@ -246,53 +316,71 @@
     <noscript><p class="typed">You are my favourite person, my happiest thought, and my sweetest feeling. Your smile makes everything better, and your presence makes my world more beautiful. I may not say it every day, but you mean more to me than words can explain. I'm lucky to have you, Gayathri.</p></noscript>
   </section>
 
+  <!-- ───────── the sky: lantern → fireworks → heart ───────── -->
+  <section class="sky" id="sky">
+    <div class="sky-bg" aria-hidden="true">
+      <div class="stars" id="stars"></div>
+      <div class="moon"></div>
+      <div class="flies" id="flies"></div>
+    </div>
+
+    <div class="sky-ui" id="sky-ui">
+      <p class="hand sky-lead">one last thing.</p>
+      <p class="hand sky-sub" id="sky-sub">light it for me?</p>
+    </div>
+
+    <div class="lantern-wrap" id="lantern-wrap">
+      <button id="lantern" class="lantern-btn" type="button" aria-label="Press and hold to light the wish lantern">
+        <svg class="ring" viewBox="0 0 150 150" aria-hidden="true">
+          <circle cx="75" cy="75" r="68" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="5"/>
+          <circle id="ring" cx="75" cy="75" r="68" fill="none" stroke="#ffb627" stroke-width="5" stroke-linecap="round" transform="rotate(-90 75 75)" stroke-dasharray="427.3" stroke-dashoffset="427.3"/>
+        </svg>
+        <svg class="lantern" viewBox="0 0 100 130" aria-hidden="true">
+          <defs>
+            <radialGradient id="lg" cx="50%" cy="68%" r="65%">
+              <stop offset="0" stop-color="#fff2b0"/><stop offset=".45" stop-color="#ffc24d"/><stop offset="1" stop-color="#ff6a3d"/>
+            </radialGradient>
+          </defs>
+          <path d="M50 12V2" stroke="#5a2a14" stroke-width="2" stroke-linecap="round"/>
+          <path d="M22 20C17 52 18 82 26 104H74C82 82 83 52 78 20Z" fill="url(#lg)" stroke="#5a2a14" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M50 20V104M36 20C32 60 33 82 37 104M64 20C68 60 67 82 63 104" fill="none" stroke="#7a3b1d" stroke-opacity=".28" stroke-width="1.6"/>
+          <rect x="29" y="12" width="42" height="9" rx="3" fill="#7a3b1d"/>
+          <rect x="27" y="103" width="46" height="8" rx="3" fill="#7a3b1d"/>
+          <use href="#i-heart" x="37" y="48" width="26" height="26" fill="#ff3d81" color="#ff3d81"/>
+          <ellipse class="lflame" cx="50" cy="98" rx="7" ry="11" fill="#fff7c7"/>
+        </svg>
+      </button>
+      <p class="hint" id="lantern-hint">press &amp; hold</p>
+    </div>
+
+    <div class="heart-wrap" id="heart-wrap" aria-hidden="true"></div>
+    <p class="hand heart-cap" id="heart-cap">all of these, and so many more.</p>
+    <button id="next" class="btn next-btn" type="button">one more…</button>
+
+    <div class="palms" aria-hidden="true">
+      <svg class="palm p1" viewBox="-110 -70 220 330"><use href="#i-palm" width="100%" height="100%"/></svg>
+      <svg class="palm p2" viewBox="-110 -70 220 330"><use href="#i-palm" width="100%" height="100%"/></svg>
+      <svg class="palm p3" viewBox="-110 -70 220 330"><use href="#i-palm" width="100%" height="100%"/></svg>
+      <div class="ground"></div>
+    </div>
+  </section>
+
   <!-- ───────── the finale ───────── -->
   <section class="finale" id="finale">
-    <figure class="polaroid finale-photo" id="last" style="--r:-3deg">
+    <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V48C150 0 300 96 470 52S800 6 980 50 1290 92 1440 36V90Z"/></svg>
+    <div class="dd-layer" data-doodles="fin"></div>
+    <div class="balloons fin-balloons" id="fin-balloons" aria-hidden="true"></div>
+
+    <figure class="frame polaroid finale-photo" id="last" style="--r:-3deg;--back:#24131f">
       <img src="img/20-finale.webp" alt="Gayathri making a silly, wide-eyed face at the camera" loading="lazy" width="887" height="1182">
       <figcaption>and this is still my favourite face</figcaption>
     </figure>
 
-    <div class="cake-wrap reveal">
-      <p class="hand wish" id="wish">make a wish.</p>
-
-      <button id="cake-btn" class="cake-btn" type="button" aria-label="Blow out the candles">
-        <svg id="cake" viewBox="0 0 320 300" role="img" aria-label="A birthday cake with three lit candles">
-          <ellipse cx="160" cy="276" rx="142" ry="13" fill="#2a2023" opacity=".14"/>
-          <ellipse cx="160" cy="264" rx="138" ry="15" fill="#fffdf8" stroke="#2a2023" stroke-width="3"/>
-
-          <rect x="48" y="176" width="224" height="86" rx="12" fill="#f6c9d6" stroke="#2a2023" stroke-width="3"/>
-          <path d="M48 186 Q 70 214 92 186 Q 114 214 136 186 Q 158 214 180 186 Q 202 214 224 186 Q 246 214 272 186" fill="none" stroke="#fffdf8" stroke-width="9" stroke-linecap="round"/>
-          <text x="160" y="244" text-anchor="middle" class="cake-26">26</text>
-          <circle cx="76" cy="232" r="3.2" fill="#e4a93a"/><circle cx="244" cy="226" r="3.2" fill="#2f9aa6"/>
-          <circle cx="96" cy="250" r="3.2" fill="#d6457a"/><circle cx="226" cy="249" r="3.2" fill="#e4a93a"/>
-
-          <rect x="92" y="122" width="136" height="58" rx="10" fill="#e8688f" stroke="#2a2023" stroke-width="3"/>
-          <path d="M92 130 Q 110 154 128 130 Q 146 154 164 130 Q 182 154 200 130 Q 216 154 228 130" fill="none" stroke="#fffdf8" stroke-width="8" stroke-linecap="round"/>
-          <circle cx="116" cy="166" r="3" fill="#fffdf8"/><circle cx="204" cy="168" r="3" fill="#fffdf8"/><circle cx="160" cy="170" r="3" fill="#f4d58a"/>
-
-          <g class="candle"><rect x="125" y="84" width="10" height="40" rx="2" fill="#f4d58a" stroke="#2a2023" stroke-width="2.5"/>
-            <g transform="translate(130 80)"><path class="flame" d="M0 -24 C 9 -13, 9 -2, 0 3 C -9 -2, -9 -13, 0 -24Z" fill="#ffb02e" stroke="#2a2023" stroke-width="2"/></g></g>
-          <g class="candle c2"><rect x="155" y="78" width="10" height="46" rx="2" fill="#9fd6dc" stroke="#2a2023" stroke-width="2.5"/>
-            <g transform="translate(160 74)"><path class="flame" d="M0 -24 C 9 -13, 9 -2, 0 3 C -9 -2, -9 -13, 0 -24Z" fill="#ffb02e" stroke="#2a2023" stroke-width="2"/></g></g>
-          <g class="candle c3"><rect x="185" y="84" width="10" height="40" rx="2" fill="#f6c9d6" stroke="#2a2023" stroke-width="2.5"/>
-            <g transform="translate(190 80)"><path class="flame" d="M0 -24 C 9 -13, 9 -2, 0 3 C -9 -2, -9 -13, 0 -24Z" fill="#ffb02e" stroke="#2a2023" stroke-width="2"/></g></g>
-
-          <g class="smoke" fill="none" stroke="#2a2023" stroke-width="2.5" stroke-linecap="round" opacity="0">
-            <path d="M130 72 C 124 58, 136 50, 130 36"/><path d="M160 66 C 154 52, 166 44, 160 30"/><path d="M190 72 C 184 58, 196 50, 190 36"/>
-          </g>
-        </svg>
-      </button>
-
-      <div class="blow-row" id="blow-row">
-        <button id="blow" class="btn" type="button">blow the candles</button>
-        <button id="mic" class="link" type="button">or use your mic</button>
-      </div>
-      <p class="mic-hint" id="mic-hint" hidden></p>
-    </div>
-
-    <div class="after" id="after" hidden>
-      <h2 class="big-hb">Happy birthday,<br><em>Gayathri</em></h2>
+    <div class="after" id="after">
+      <h2 class="big-hb" id="hb" aria-label="Happy birthday, Gayathri">
+        <span class="hb1">Happy birthday,</span>
+        <em class="hb2">Gayathri</em>
+      </h2>
       <p class="sign">— Abhiraj</p>
       <button id="replay" class="link" type="button">play it again</button>
     </div>
@@ -300,6 +388,7 @@
 
 </main>
 
+<canvas id="fx" aria-hidden="true"></canvas>
 <canvas id="confetti" aria-hidden="true"></canvas>
 
 <script src="script.js"></script>
